@@ -2,7 +2,7 @@ import React from 'react';
 console.log('App.tsx is loaded');
 import { HashRouter as Router, Routes, Route, Link, useLocation, Navigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { Mail, Twitter, MapPin, ChevronRight, FileText } from 'lucide-react';
+import { Mail, Twitter, MapPin, ChevronRight, FileText, Newspaper } from 'lucide-react';
 import portraitPhoto from './assets/portrait.jpeg';
 
 // --- Components ---
@@ -88,6 +88,9 @@ const Home = () => (
         My research focuses on <strong>Applied Economics</strong>, with a specific interest in <strong>Economic History</strong>. My work explores the interconnections of inheritance practices and demography, in particular migration and fertility, with a focus on the 18<sup>th</sup> and 19<sup>th</sup> century. In my <a href="https://www.dropbox.com/scl/fi/wcby0msi8z77ihtyucvyl/jmp_damelio_nov_2.pdf?rlkey=z8wpwwnhsesy4nlv8oeyals3e&st=pvu0gzrl&dl=0" target="_blank" rel="noopener noreferrer" className="underline decoration-gray-300 hover:decoration-black transition-colors font-medium">Job Market Paper</a>, I show how migrants slowed down the American fertility decline.
       </p>
       <p>
+        I have served as a referee for <em>Review of Economics of the Household</em> and <em>Demographic Research</em>.
+      </p>
+      <p>
         I am on the 2026/27 Job Market!
       </p>
     </div>
@@ -101,6 +104,7 @@ interface PaperItemData {
   year?: string;
   abstract?: string;
   link?: string;
+  newsCoverage?: { label: string; url: string }[];
 }
 
 const PaperItem = ({ paper }: { paper: PaperItemData; key?: React.Key }) => {
@@ -117,7 +121,7 @@ const PaperItem = ({ paper }: { paper: PaperItemData; key?: React.Key }) => {
             )}
             {paper.title}{paper.coauthors ? <>, {paper.coauthors}</> : ''}
           </h3>
-          <div className="mt-1 flex items-center gap-3 text-sm">
+          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
             {paper.abstract && (
               <button
                 type="button"
@@ -139,6 +143,19 @@ const PaperItem = ({ paper }: { paper: PaperItemData; key?: React.Key }) => {
                 <span>Working paper</span>
               </a>
             )}
+            {paper.newsCoverage?.map((item, index) => (
+              <a
+                key={index}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-medium text-blue-700 hover:underline"
+                title={`Media coverage: ${item.label}`}
+              >
+                <Newspaper size={14} className="shrink-0" />
+                <span>Media coverage ({item.label})</span>
+              </a>
+            ))}
           </div>
           {isOpen && paper.abstract && (
             <p className="mt-2 pl-4 border-l-2 border-gray-100 italic text-sm text-gray-600 leading-relaxed">
@@ -193,7 +210,30 @@ const WorkingPapers = () => (
               {
                 title: "Illegitimacy in France at the time of the Revolution",
                 link: "https://ideas.repec.org/p/eca/wpaper/2013-413186.html#download",
+                newsCoverage: [
+                  {
+                    label: "The Primary",
+                    url: "https://theprimary.com/science/2026-12-16/french-revolution-equal-inheritance-illegitimate-births?utm_source=contributor&utm_medium=shared_link&utm_campaign=article_distribution&utm_content=article_link"
+                  }
+                ],
                 abstract: "The French Revolution disrupted local inheritance practices by mandating equal division of assets among all offspring, including illegitimate children—a historically marginalized group. I compare children born before and after the inclusion in 1793 of illegitimate children in the inheritance, across bailliages where the reform had a transformative impact and those where local practices remained unaltered. The analysis employs three novel datasets: one on inheritance rights for out-of-wedlock children in pre-revolutionary France, one built from genealogical sources, and one digitizing a demographic survey on illegitimacy prevalence in 18th–19th century France. My findings reveal that the reform led to a significant decline in illegitimate births by two-thirds."
+              }
+            ] as PaperItemData[]
+          ).map((paper, i) => (
+            <PaperItem key={i} paper={paper} />
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-bold tracking-tight text-gray-900 mb-6">Replications</h2>
+        <ul className="space-y-8">
+          {(
+            [
+              {
+                title: "Reproducibility, Robustness, and Randomization: Evidence from 274 Social Science Articles",
+                coauthors: "joint with Nikolai Cook, Derek Mikola, Juan P. Aparicio, Lenka Fiala, Ghina Abdul Baki, Abel Brodeur, et al. (I4R Discussion Paper Series No. 364)",
+                link: "https://www.econstor.eu/bitstream/10419/345384/1/I4R-DP364.pdf"
               }
             ] as PaperItemData[]
           ).map((paper, i) => (
